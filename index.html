@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Untold Archive — Каталог английской классической литературы</title>
+  <meta name="description" content="Каталог английской классической литературы на русском языке: от Марло и Шекспира до Оруэлла.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-paper: #F8F7F4;
+      --bg-surface: #FFFFFF;
+      --bg-muted: #EFECE6;
+      --text-ink: #141413;
+      --text-muted: #57534E;
+      --border-hairline: #E4E0D8;
+      --accent-lapis: #1B365D;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-paper);
+      color: var(--text-ink);
+      font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .site-header {
+      border-bottom: 1px solid var(--border-hairline);
+      background: rgba(248, 247, 244, 0.94);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(8px);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 16px 0;
+    }
+
+    .brand {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-ink);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .header-stats {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .hero {
+      padding: 56px 0 40px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .hero-kicker {
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-lapis);
+      font-weight: 600;
+      margin: 0 0 12px;
+    }
+
+    .hero-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+      font-weight: 600;
+      line-height: 1.08;
+      margin: 0 0 16px;
+      max-width: 18ch;
+    }
+
+    .hero-lead {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 66ch;
+      margin: 0 0 28px;
+    }
+
+    .toc-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .toc-nav a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-ink);
+      text-decoration: none;
+      padding: 4px 0;
+      border-bottom: 1px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .toc-nav a:hover {
+      color: var(--accent-lapis);
+      border-bottom-color: var(--accent-lapis);
+    }
+
+    .catalog-section {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .section-header {
+      margin-bottom: 32px;
+      max-width: 72ch;
+    }
+
+    .section-kicker {
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-lapis);
+      font-weight: 600;
+      margin: 0 0 6px;
+    }
+
+    .section-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      font-weight: 600;
+      margin: 0 0 10px;
+      line-height: 1.15;
+    }
+
+    .section-desc {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .authors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 24px;
+      align-items: start;
+    }
+
+    .author-card,
+    .author-details {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 6px;
+      padding: 24px;
+    }
+
+    .author-details { padding: 0; }
+
+    .author-summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 24px;
+      border-bottom: 1px solid transparent;
+    }
+
+    .author-details[open] .author-summary {
+      border-bottom-color: var(--border-hairline);
+    }
+
+    .author-summary::-webkit-details-marker { display: none; }
+
+    .author-heading strong {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      display: block;
+      line-height: 1.2;
+    }
+
+    .author-years, .tabular {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .author-body { padding: 18px 24px 24px; }
+
+    .author-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .author-name {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 600;
+      margin: 0 0 4px;
+      line-height: 1.2;
+    }
+
+    .author-role {
+      margin: 0;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+    }
+
+    .author-count {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .author-bio {
+      margin: 0 0 18px;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .works-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .work-item {
+      padding: 12px 0;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .work-item:target {
+      background: rgba(27, 54, 93, 0.05);
+      padding-left: 10px;
+      padding-right: 10px;
+      margin-left: -10px;
+      margin-right: -10px;
+    }
+
+    .work-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px 12px;
+    }
+
+    .work-code {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .work-link {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--accent-lapis);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(27, 54, 93, 0.28);
+      transition: border-color 0.15s ease;
+    }
+
+    .work-link:hover {
+      border-bottom-color: var(--accent-lapis);
+    }
+
+    .work-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-left: auto;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .work-summary {
+      margin: 6px 0 0;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .site-footer {
+      padding: 36px 0 48px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .authors-grid { grid-template-columns: 1fr; }
+      .work-meta { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="https://untoldarchive.com/ru/">Untold Archive</a>
+      <div class="header-stats">6 разделов · 32 писателя · 48 произведений</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="hero-kicker">Литературный архив · Сводный указатель</p>
+      <h1 class="hero-title">Каталог английской классической литературы</h1>
+      <p class="hero-lead">
+        Систематизированное собрание на русском языке в трёх уровнях: эпохи и литературные разделы Англии от Возрождения до антиутопий XX века, великие писатели и их главные произведения.
+      </p>
+      <nav class="toc-nav" aria-label="Разделы каталога">
+        <a href="#en-renaissance">Раздел I: Возрождение и золотой век английской сцены</a>
+        <a href="#en-enlightenment">Раздел II: Рождение английского романа и век Просвещения</a>
+        <a href="#en-romanticism">Раздел III: Романтизм и роман нравов</a>
+        <a href="#en-victorian-realism">Раздел IV: Викторианский реализм</a>
+        <a href="#en-adventure-fantasy">Раздел V: Приключения, фантазия и юмор конца XIX века</a>
+        <a href="#en-modernism">Раздел VI: Модернизм и XX век</a>
+      </nav>
+    </section>
+
+      <section class="catalog-section" id="en-renaissance">
+        <div class="section-header">
+          <p class="section-kicker">Раздел I · 1592–1671 годы</p>
+          <h2 class="section-title">Возрождение и золотой век английской сцены</h2>
+          <p class="section-desc">Елизаветинский и якобинский театр: трагедии Марло и Шекспира, сатирическая комедия Бена Джонсона и библейский эпос Мильтона.</p>
+        </div>
+        <div class="authors-grid">
+            <article class="author-card" id="author-marlowe">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Кристофер Марло</h3>
+                  <p class="author-role">Предшественник Шекспира и мастер «могучего стиха» · <span class="tabular">1564–1593</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Драматург и поэт, чьи трагедии о титанических стремлениях и звучный белый стих подготовили почву для шекспировского театра.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-marlowe-doktor-faust">
+                  <div class="work-row">
+                    <span class="work-code">АНГ-01.01</span>
+                    <a class="work-link" href="./works/marlowe-doktor-faust.html">Трагическая история доктора Фауста</a>
+                    <span class="work-meta">ок. 1592 · Трагедия</span>
+                  </div>
+                  <p class="work-summary">Учёный Фауст, пресытившись знанием, продаёт душу дьяволу за двадцать четыре года могущества и расплачивается за это вечными муками.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-shakespeare">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Уильям Шекспир</h3>
+                  <p class="author-role">Величайший драматург и поэт английского языка · <span class="tabular">1564–1616</span></p>
+                </div>
+                <span class="author-count">5 произв.</span>
+              </header>
+              <p class="author-bio">Автор трагедий, комедий и хроник, чьи пьесы стали основой мирового театра, а язык и образы вошли в повседневную речь.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-shakespeare-romeo-i-dzhulyetta">
+                  <div class="work-row">
+                    <span class="work-code">АНГ-01.02</span>
+                    <a class="work-link" href="./works/shakespeare-romeo-i-dzhulyetta.html">Ромео и Джульетта</a>
+                    <span class="work-meta">ок. 1595 · Трагедия</span>
+                  </div>
+                  <p class="work-summary">Трагическая любовь юных наследников враждующих веронских родов Монтекки и Капулетти, которая ценой двух жизней примиряет их семьи.</p>
+                </li>
+                <li class="work-item" id="work-shakespeare-gamlet">
+                  <div class="work-row">
+                    <span class="work-code">АНГ-01.03</span>
+                    <a class="work-link" href="./works/shakespeare-gamlet.html">Гамлет, принц датский</a>
+                    <span class="work-meta">ок. 1600 · Трагедия</span>
+                  </div>
+                  <p class="work-summary">Принц Гамлет узнаёт от призрака отца об убийстве и должен покарать короля Клавдия, но колеблется, мучаясь вопросами долга, справедливости и смысла жизни.</p>
+                </li>
+                <li class="work-item" id="work-shakespeare-otello">
+                  <div class="work-row">
+                    <span class="work-code">АНГ-01.04</span>
+                    <a class="work-link" href="./works/shakespeare-otello.html">Отелло, венецианский мавр</a>
+                    <span class="work-meta">ок. 1604 · Трагедия</span>
+                  </div>
+                  <p class="work-summary">Венецианский полководец Отелло, ослеплённый интригами Яго, убивает невинную жену Дездемону и слишком поздно осознаёт истину.</p>
+                </li>
+                <li class="work-item" id="work-shakespeare-korol-lir">
+                  <div class="work-row">
+                    <span class="work-code">АНГ-01.05</span>
+                    <a class="work-link" href="./works/shakespeare-korol-lir.html">Король Лир</a>
+                    <span class="work-meta">ок. 1606 · Трагедия</span>
+                  </div>
+                  <p class="work-summary">Старый король делит королевство между дочерьми по силе их льстивых слов, изгоняет любящую Корделию и, преданный старшими, проходит путь от власти к безумию и прозрению.</p>
+                </li>
+                <li class="work-item" id="work-shakespeare-makbet">
+                  <div class="work-row">
+                    <span class="work-code">АНГ-01.06</span>
+                    <a class="work-link" href="./works/shakespeare-makbet.html">Макбет</a>
+                    <span class="work-meta">ок. 1606 · Трагедия</span>
+                  </div>
+                  <p class="work-summary">Шотландский полководец, подстрекаемый пророчеством ведьм и честолюбивой женой, убивает короля Дункана и всё глубже увязает в преступлениях и страхе.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-jonson">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Бен Джонсон</h3>
+                  <p class="author-role">Мастер сатирической «комедии нравов» · <span class="tabular">1572–1637</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Драматург и поэт, ближайший соперник Шекспира, утвердивший в английском театре строгость классической формы и злую сатиру на человеческие пороки.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-jonson-volpone">
+                  <div class="work-row">
+                    <span class="work-code">АНГ-01.07</span>
+                    <a class="work-link" href="./works/jonson-volpone.html">Вольпоне, или Лис</a>
+                    <span class="work-meta">1606 · Комедия</span>
+                  </div>
+                  <p class="work-summary">Венецианский богач Вольпоне, притворившись умирающим, водит за нос жадных претендентов на наследство, пока собственная хитрость не заводит его в ловушку.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-milton">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Джон Мильтон</h3>
+                  <p class="author-role">Автор библейского эпоса и защитник свободы слова · <span class="tabular">1608–1674</span></p>
+                </div>
+                <span class="author-count">2 произв.</span>
+              </header>
+              <p class="author-bio">Поэт и публицист эпохи Английской революции, потерявший зрение в середине жизни и продиктовавший величайшие поэмы английского языка.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-milton-poteryannyy-ray">
+                  <div class="work-row">
+                    <span class="work-code">АНГ-01.08</span>
+                    <a class="work-link" href="./works/milton-poteryannyy-ray.html">Потерянный рай</a>
+                    <span class="work-meta">1667 · Эпическая поэма</span>
+                  </div>
+                  <p class="work-summary">Грандиозный эпос о бунте Сатаны против Бога, искушении Адама и Евы и изгнании человечества из Эдема.</p>
+                </li>
+                <li class="work-item" id="work-milton-samson-borets">
+                  <div class="work-row">
+                    <span class="work-code">АНГ-01.09</span>
+                    <a class="work-link" href="./works/milton-samson-borets.html">Самсон-борец</a>
+                    <span class="work-meta">1671 · Трагедия в стихах</span>
+                  </div>
+                  <p class="work-summary">Ослеплённый и пленённый филистимлянами Самсон в последний день жизни обретает духовную силу и обрушивает храм Дагона на головы врагов.</p>
+                </li>
+              </ul>
+            </article>
+        </div>
+      </section>
+      <section class="catalog-section" id="en-enlightenment">
+        <div class="section-header">
+          <p class="section-kicker">Раздел II · 1719–1767 годы</p>
+          <h2 class="section-title">Рождение английского романа и век Просвещения</h2>
+          <p class="section-desc">Роман как новый жанр: история выживания, эпистолярная трагедия, комический эпос в прозе и свободная игра рассказчика.</p>
+        </div>
+        <div class="authors-grid">
+            <article class="author-card" id="author-defoe">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Даниэль Дефо</h3>
+                  <p class="author-role">Основоположник английского реалистического романа · <span class="tabular">ок. 1660–1731</span></p>
+                </div>
+                <span class="author-count">2 произв.</span>
+              </header>
+              <p class="author-bio">Купец, памфлетист и журналист, придавший вымыслу достоверность документа и сделавший героем романа предприимчивого частного человека.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-defoe-robinzon-kruzo">
+                  <div class="work-row">
+                    <span class="work-code">АНГ-02.01</span>
+                    <a class="work-link" href="./works/defoe-robinzon-kruzo.html">Робинзон Крузо</a>
+                    <span class="work-meta">1719 · Приключенческий роман</span>
+                  </div>
+                  <p class="work-summary">Единственный выживший после кораблекрушения моряк двадцать восемь лет строит жизнь на необитаемом острове и обретает спутника — Пятницу.</p>
+                </li>
+                <li class="work-item" id="work-defoe-moll-flenders">
+                  <div class="work-row">
+                    <span class="work-code">АНГ-02.02</span>
+                    <a class="work-link" href="./works/defoe-moll-flenders.html">Молль Флендерс</a>
+                    <span class="work-meta">1722 · Роман</span>
+                  </div>
+                  <p class="work-summary">Рассказ женщины, родившейся в Ньюгейтской тюрьме, о её замужествах, воровстве и долгом пути к раскаянию.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-richardson">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Сэмюэл Ричардсон</h3>
+                  <p class="author-role">Мастер эпистолярного психологического романа · <span class="tabular">1689–1761</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Печатник и писатель, превративший частную переписку в средство глубокого анализа чувств и открывший европейскому роману мир сентиментальной прозы.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-richardson-klarissa">
+                  <div class="work-row">
+                    <span class="work-code">АНГ-02.03</span>
+                    <a class="work-link" href="./works/richardson-klarissa.html">Кларисса, или История юной леди</a>
+                    <span class="work-meta">1747–1748 · Роман в письмах</span>
+                  </div>
+                  <p class="work-summary">Трагедия добродетельной Клариссы Гарлоу, которую семья принуждает к браку по расчёту и которую губит обольститель Ловлас.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-fielding">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Генри Филдинг</h3>
+                  <p class="author-role">Создатель комического эпоса в прозе · <span class="tabular">1707–1754</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Драматург, судья и романист, назвавший свой метод «комическим эпосом в прозе» и давший английскому роману широкое социальное полотно.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-fielding-istoriya-toma-dzhonsa">
+                  <div class="work-row">
+                    <span class="work-code">АНГ-02.04</span>
+                    <a class="work-link" href="./works/fielding-istoriya-toma-dzhonsa.html">История Тома Джонса, найдёныша</a>
+                    <span class="work-meta">1749 · Комический роман</span>
+                  </div>
+                  <p class="work-summary">Великодушный, но легкомысленный найдёныш Том изгнан из дома сквайра Олверти и с приключениями проходит по Англии навстречу любви к Софье Вестерн.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-sterne">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Лоренс Стерн</h3>
+                  <p class="author-role">Мастер сентиментальной иронии и литературной игры · <span class="tabular">1713–1768</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Священник и писатель, родившийся в Ирландии и всю творческую жизнь связанный с Англией, превративший роман в свободную игру отступлений и авторских капризов.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-sterne-tristram-shendi">
+                  <div class="work-row">
+                    <span class="work-code">АНГ-02.05</span>
+                    <a class="work-link" href="./works/sterne-tristram-shendi.html">Жизнь и мнения Тристрама Шенди, джентльмена</a>
+                    <span class="work-meta">1759–1767 · Роман</span>
+                  </div>
+                  <p class="work-summary">Герой пытается рассказать историю своей жизни, но тонет в отступлениях о семейных чудачествах и самой природе повествования.</p>
+                </li>
+              </ul>
+            </article>
+        </div>
+      </section>
+      <section class="catalog-section" id="en-romanticism">
+        <div class="section-header">
+          <p class="section-kicker">Раздел III · 1798–1847 годы</p>
+          <h2 class="section-title">Романтизм и роман нравов</h2>
+          <p class="section-desc">Поэзия чувства и природы, бунт байронического героя, готическая фантазия и психологический роман женских судеб.</p>
+        </div>
+        <div class="authors-grid">
+            <article class="author-card" id="author-wordsworth">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Уильям Вордсворт</h3>
+                  <p class="author-role">Поэт природы и один из зачинателей романтизма · <span class="tabular">1770–1850</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Автор, провозгласивший поэзией язык обыденной жизни и увидевший в созерцании природы источник нравственной силы.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-wordsworth-liricheskie-ballady">
+                  <div class="work-row">
+                    <span class="work-code">АНГ-03.01</span>
+                    <a class="work-link" href="./works/wordsworth-liricheskie-ballady.html">Лирические баллады</a>
+                    <span class="work-meta">1798 · Сборник стихов</span>
+                  </div>
+                  <p class="work-summary">Совместный сборник Вордсворта и Кольриджа, ставший манифестом английского романтизма: простой язык, жизнь обычных людей и поэзия воображения.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-austen">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Джейн Остин</h3>
+                  <p class="author-role">Мастерица иронического романа нравов · <span class="tabular">1775–1817</span></p>
+                </div>
+                <span class="author-count">2 произв.</span>
+              </header>
+              <p class="author-bio">Дочь сельского священника, с несравненной точностью и юмором описавшая жизнь английской провинции начала XIX века — брак, деньги и самопознание.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-austen-gordost-i-predubezhdenie">
+                  <div class="work-row">
+                    <span class="work-code">АНГ-03.02</span>
+                    <a class="work-link" href="./works/austen-gordost-i-predubezhdenie.html">Гордость и предубеждение</a>
+                    <span class="work-meta">1813 · Роман</span>
+                  </div>
+                  <p class="work-summary">Остроумная Элизабет Беннет и гордый мистер Дарси преодолевают предрассудки, сословные преграды и собственные ошибки на пути к браку по любви.</p>
+                </li>
+                <li class="work-item" id="work-austen-emma">
+                  <div class="work-row">
+                    <span class="work-code">АНГ-03.03</span>
+                    <a class="work-link" href="./works/austen-emma.html">Эмма</a>
+                    <span class="work-meta">1815 · Роман</span>
+                  </div>
+                  <p class="work-summary">Самоуверенная красавица Эмма Вудхаус берётся устраивать чужие браки, совершает ошибки и постепенно понимает собственное сердце.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-shelley-mary">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Мэри Шелли</h3>
+                  <p class="author-role">Автор первого романа о создании искусственной жизни · <span class="tabular">1797–1851</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Писательница, задумавшая в юности историю учёного и его творения и открывшая путь научной фантастике и готической прозе.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-shelley-frankenshteyn">
+                  <div class="work-row">
+                    <span class="work-code">АНГ-03.04</span>
+                    <a class="work-link" href="./works/shelley-frankenshteyn.html">Франкенштейн, или Современный Прометей</a>
+                    <span class="work-meta">1818 · Готический роман</span>
+                  </div>
+                  <p class="work-summary">Женевский учёный Виктор Франкенштейн создаёт разумное существо, отвергает его и оказывается втянутым в трагедию мести и одиночества.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-byron">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Джордж Гордон Байрон</h3>
+                  <p class="author-role">Поэт-бунтарь и создатель «байронического героя» · <span class="tabular">1788–1824</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Лорд-поэт, чей разочарованный и мятежный герой и лирическая ирония определили облик романтизма в Европе, в том числе и в России.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-byron-don-zhuan">
+                  <div class="work-row">
+                    <span class="work-code">АНГ-03.05</span>
+                    <a class="work-link" href="./works/byron-don-zhuan.html">Дон Жуан</a>
+                    <span class="work-meta">1819–1824 · Роман в стихах</span>
+                  </div>
+                  <p class="work-summary">Ироническая неоконченная эпопея об обаятельном юноше, который скорее жертва страстей, чем соблазнитель, и блестящая сатира на общество, войны и лицемерие эпохи.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-keats">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Джон Китс</h3>
+                  <p class="author-role">Поэт красоты и мимолётности · <span class="tabular">1795–1821</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Автор, за несколько лет творчества создавший оды, в которых чувственная красота слита с мыслью о смерти и бессмертии искусства.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-keats-ody">
+                  <div class="work-row">
+                    <span class="work-code">АНГ-03.06</span>
+                    <a class="work-link" href="./works/keats-ody.html">Великие оды</a>
+                    <span class="work-meta">1819–1820 · Цикл стихотворений</span>
+                  </div>
+                  <p class="work-summary">Цикл од — «К соловью», «К греческой вазе», «К осени», «К Психее» — о красоте, воображении, времени и смерти.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-bronte-charlotte">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Шарлотта Бронте</h3>
+                  <p class="author-role">Автор романа о независимости и достоинстве женщины · <span class="tabular">1816–1855</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Дочь йоркширского священника, писавшая под псевдонимом Каррер Белл и придавшая женскому голосу в романе страстную прямоту.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-bronte-dzhein-eyr">
+                  <div class="work-row">
+                    <span class="work-code">АНГ-03.07</span>
+                    <a class="work-link" href="./works/bronte-dzhein-eyr.html">Джейн Эйр</a>
+                    <span class="work-meta">1847 · Роман</span>
+                  </div>
+                  <p class="work-summary">Сирота-гувернантка Джейн Эйр отстаивает право на самоуважение и любовь, столкнувшись с тайной хозяина Торнфилд-холла мистера Рочестера.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-bronte-emily">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Эмили Бронте</h3>
+                  <p class="author-role">Автор единственного романа о страсти и мести · <span class="tabular">1818–1848</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Йоркширская затворница и поэтесса, подписавшая книгу псевдонимом Эллис Белл и оставившая один из самых оригинальных романов английской литературы.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-bronte-grozovoy-pereval">
+                  <div class="work-row">
+                    <span class="work-code">АНГ-03.08</span>
+                    <a class="work-link" href="./works/bronte-grozovoy-pereval.html">Грозовой перевал</a>
+                    <span class="work-meta">1847 · Роман</span>
+                  </div>
+                  <p class="work-summary">Мрачная история любви и мести Хитклифа и Кэтрин Эрншо на йоркширских пустошах, охватывающая два поколения двух семей.</p>
+                </li>
+              </ul>
+            </article>
+        </div>
+      </section>
+      <section class="catalog-section" id="en-victorian-realism">
+        <div class="section-header">
+          <p class="section-kicker">Раздел IV · 1837–1891 годы</p>
+          <h2 class="section-title">Викторианский реализм</h2>
+          <p class="section-desc">Социальный роман эпохи индустриализации: юмор и сострадание Диккенса, сатира Теккерея, психологизм Элиот, сенсационная интрига Коллинза и трагедия судьбы у Гарди.</p>
+        </div>
+        <div class="authors-grid">
+            <article class="author-card" id="author-dickens">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Чарльз Диккенс</h3>
+                  <p class="author-role">Великий летописец викторианской Англии · <span class="tabular">1812–1870</span></p>
+                </div>
+                <span class="author-count">4 произв.</span>
+              </header>
+              <p class="author-bio">Романист с неисчерпаемым юмором и социальным гневом, сделавший героями своих книг сирот, бедняков и обитателей лондонского дна.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-dickens-oliver-tvist">
+                  <div class="work-row">
+                    <span class="work-code">АНГ-04.01</span>
+                    <a class="work-link" href="./works/dickens-oliver-tvist.html">Приключения Оливера Твиста</a>
+                    <span class="work-meta">1837–1839 · Роман</span>
+                  </div>
+                  <p class="work-summary">Сирота из работного дома попадает в шайку лондонских воров, но сохраняет доброту и в конце концов обретает дом.</p>
+                </li>
+                <li class="work-item" id="work-dickens-rozhdestvenskaya-pesn">
+                  <div class="work-row">
+                    <span class="work-code">АНГ-04.02</span>
+                    <a class="work-link" href="./works/dickens-rozhdestvenskaya-pesn.html">Рождественская песнь в прозе</a>
+                    <span class="work-meta">1843 · Повесть</span>
+                  </div>
+                  <p class="work-summary">Скупец Эбенезер Скрудж за одну рождественскую ночь встречается с тремя духами и понимает цену человеческой доброты.</p>
+                </li>
+                <li class="work-item" id="work-dickens-devid-kopperfild">
+                  <div class="work-row">
+                    <span class="work-code">АНГ-04.03</span>
+                    <a class="work-link" href="./works/dickens-devid-kopperfild.html">Дэвид Копперфилд</a>
+                    <span class="work-meta">1849–1850 · Роман воспитания</span>
+                  </div>
+                  <p class="work-summary">История сироты, прошедшего путь от тяжёлого детства до писательской славы и найденного семейного счастья.</p>
+                </li>
+                <li class="work-item" id="work-dickens-bolshie-nadezhdy">
+                  <div class="work-row">
+                    <span class="work-code">АНГ-04.04</span>
+                    <a class="work-link" href="./works/dickens-bolshie-nadezhdy.html">Большие надежды</a>
+                    <span class="work-meta">1860–1861 · Роман воспитания</span>
+                  </div>
+                  <p class="work-summary">Деревенский мальчик Пип, получив загадочное наследство, мечтает о лондонском джентльменстве и постигает цену тщеславия и верности.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-thackeray">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Уильям Теккерей</h3>
+                  <p class="author-role">Сатирик нравов викторианского общества · <span class="tabular">1811–1863</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Романист, чья ироническая «книга без героя» показала лицемерие и погоню за положением в высшем свете.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-thackeray-yarmarka-tshcheslaviya">
+                  <div class="work-row">
+                    <span class="work-code">АНГ-04.05</span>
+                    <a class="work-link" href="./works/thackeray-yarmarka-tshcheslaviya.html">Ярмарка тщеславия</a>
+                    <span class="work-meta">1847–1848 · Роман</span>
+                  </div>
+                  <p class="work-summary">Судьбы предприимчивой Бекки Шарп и кроткой Эмилии Седли на фоне наполеоновских войн и светской Англии.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-collins">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Уилки Коллинз</h3>
+                  <p class="author-role">Отец английского «сенсационного» романа · <span class="tabular">1824–1889</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Писатель и друг Диккенса, соединивший социальную драму и детективную загадку, один из основоположников детективного жанра.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-collins-zhenshchina-v-belom">
+                  <div class="work-row">
+                    <span class="work-code">АНГ-04.06</span>
+                    <a class="work-link" href="./works/collins-zhenshchina-v-belom.html">Женщина в белом</a>
+                    <span class="work-meta">1859–1860 · Сенсационный роман</span>
+                  </div>
+                  <p class="work-summary">Таинственная встреча на ночной дороге открывает цепь интриг вокруг наследства, подмены личностей и тайны сэра Персиваля Глайда.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-eliot">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Джордж Элиот (Мэри Энн Эванс)</h3>
+                  <p class="author-role">Мастер психологического и социального романа · <span class="tabular">1819–1880</span></p>
+                </div>
+                <span class="author-count">2 произв.</span>
+              </header>
+              <p class="author-bio">Писательница и переводчица, под мужским псевдонимом создавшая романы о нравственном выборе и жизни провинциального общества.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-eliot-melnitsa-na-flosse">
+                  <div class="work-row">
+                    <span class="work-code">АНГ-04.07</span>
+                    <a class="work-link" href="./works/eliot-melnitsa-na-flosse.html">Мельница на Флоссе</a>
+                    <span class="work-meta">1860 · Роман</span>
+                  </div>
+                  <p class="work-summary">История брата и сестры Талливер — Мэгги и Тома: их детская привязанность, семейное разорение и трагический выбор.</p>
+                </li>
+                <li class="work-item" id="work-eliot-middlmarch">
+                  <div class="work-row">
+                    <span class="work-code">АНГ-04.08</span>
+                    <a class="work-link" href="./works/eliot-middlmarch.html">Миддлмарч</a>
+                    <span class="work-meta">1871–1872 · Роман</span>
+                  </div>
+                  <p class="work-summary">Панорама жизни английского городка 1830-х годов, где идеалистка Доротея Брук и врач Тертий Лидгейт сталкиваются с разочарованиями в браке и призвании.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-hardy">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Томас Гарди</h3>
+                  <p class="author-role">Поэт и романист трагической судьбы · <span class="tabular">1840–1928</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Писатель Уэссекса, в романах которого человек вступает в неравную борьбу с обстоятельствами, общественной моралью и роком.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-hardy-tess">
+                  <div class="work-row">
+                    <span class="work-code">АНГ-04.09</span>
+                    <a class="work-link" href="./works/hardy-tess.html">Тесс из рода д’Эрбервиллей</a>
+                    <span class="work-meta">1891 · Роман</span>
+                  </div>
+                  <p class="work-summary">Судьба крестьянской девушки Тесс, преследуемой лицемерной моралью общества, невольным грехом и роковой любовью.</p>
+                </li>
+              </ul>
+            </article>
+        </div>
+      </section>
+      <section class="catalog-section" id="en-adventure-fantasy">
+        <div class="section-header">
+          <p class="section-kicker">Раздел V · 1865–1902 годы</p>
+          <h2 class="section-title">Приключения, фантазия и юмор конца XIX века</h2>
+          <p class="section-desc">Золотой век детской и приключенческой книги, зарождение научной фантастики и детектива, имперский колорит и английский юмор.</p>
+        </div>
+        <div class="authors-grid">
+            <article class="author-card" id="author-carroll">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Льюис Кэрролл (Чарльз Лютвидж Доджсон)</h3>
+                  <p class="author-role">Математик и творец литературной нонсенс-сказки · <span class="tabular">1832–1898</span></p>
+                </div>
+                <span class="author-count">2 произв.</span>
+              </header>
+              <p class="author-bio">Оксфордский математик и логик, под псевдонимом создавший парадоксальный мир, в котором строгая логика превращается в игру.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-carroll-alisa-v-strane-chudes">
+                  <div class="work-row">
+                    <span class="work-code">АНГ-05.01</span>
+                    <a class="work-link" href="./works/carroll-alisa-v-strane-chudes.html">Алиса в Стране чудес</a>
+                    <span class="work-meta">1865 · Сказка</span>
+                  </div>
+                  <p class="work-summary">Девочка Алиса падает в кроличью нору и попадает в страну, где царят Безумное чаепитие, суд Червонной королевы и перевёрнутая логика.</p>
+                </li>
+                <li class="work-item" id="work-carroll-alisa-v-zazerkale">
+                  <div class="work-row">
+                    <span class="work-code">АНГ-05.02</span>
+                    <a class="work-link" href="./works/carroll-alisa-v-zazerkale.html">Алиса в Зазеркалье</a>
+                    <span class="work-meta">1871 · Сказка</span>
+                  </div>
+                  <p class="work-summary">Алиса проходит сквозь зеркало и оказывается пешкой на гигантской шахматной доске, чтобы дойти до восьмой клетки и стать королевой.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-haggard">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Генри Райдер Хаггард</h3>
+                  <p class="author-role">Мастер приключенческого романа об Африке · <span class="tabular">1856–1925</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Писатель, много лет проработавший в Южной Африке и открывший читателю мир затерянных земель и экзотических экспедиций.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-haggard-kopi-tsarya-solomona">
+                  <div class="work-row">
+                    <span class="work-code">АНГ-05.03</span>
+                    <a class="work-link" href="./works/haggard-kopi-tsarya-solomona.html">Копи царя Соломона</a>
+                    <span class="work-meta">1885 · Приключенческий роман</span>
+                  </div>
+                  <p class="work-summary">Охотник Аллан Квотермейн ведёт экспедицию в глубь Африки на поиски пропавшего брата сэра Генри Куртиса и легендарных сокровищ царя Соломона.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-doyle">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Артур Конан Дойл</h3>
+                  <p class="author-role">Создатель Шерлока Холмса · <span class="tabular">1859–1930</span></p>
+                </div>
+                <span class="author-count">2 произв.</span>
+              </header>
+              <p class="author-bio">Врач и писатель, родившийся в Эдинбурге и работавший в Англии, давший мировой литературе образ великого сыщика и основы детективного жанра.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-doyle-etyud-v-bagrovykh-tonakh">
+                  <div class="work-row">
+                    <span class="work-code">АНГ-05.04</span>
+                    <a class="work-link" href="./works/doyle-etyud-v-bagrovykh-tonakh.html">Этюд в багровых тонах</a>
+                    <span class="work-meta">1887 · Детективная повесть</span>
+                  </div>
+                  <p class="work-summary">Первое дело Шерлока Холмса и доктора Уотсона — загадочное убийство в пустом доме и расследование, уводящее в прошлое.</p>
+                </li>
+                <li class="work-item" id="work-doyle-sobaka-baskerviley">
+                  <div class="work-row">
+                    <span class="work-code">АНГ-05.05</span>
+                    <a class="work-link" href="./works/doyle-sobaka-baskerviley.html">Собака Баскервилей</a>
+                    <span class="work-meta">1901–1902 · Детективный роман</span>
+                  </div>
+                  <p class="work-summary">Холмс и Уотсон расследуют легенду о призрачном псе, преследующем род Баскервилей на мрачных болотах Дартмура.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-jerome">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Джером К. Джером</h3>
+                  <p class="author-role">Классик английского юмора · <span class="tabular">1859–1927</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Писатель и журналист, в лёгких зарисовках соединивший добродушный юмор, наблюдательность и тонкую иронию над британскими привычками.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-jerome-troe-v-lodke">
+                  <div class="work-row">
+                    <span class="work-code">АНГ-05.06</span>
+                    <a class="work-link" href="./works/jerome-troe-v-lodke.html">Трое в лодке, не считая собаки</a>
+                    <span class="work-meta">1889 · Юмористическая повесть</span>
+                  </div>
+                  <p class="work-summary">Комическое путешествие по Темзе трёх друзей и пса Монморенси, полное неудач, отступлений и наблюдений о человеческой природе.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-kipling">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Редьярд Киплинг</h3>
+                  <p class="author-role">Певец империи и мастер рассказа · <span class="tabular">1865–1936</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Нобелевский лауреат 1907 года, родившийся в Индии и сделавший её природу и людей материалом для рассказов, стихов и детских сказок.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-kipling-kniga-dzhunglei">
+                  <div class="work-row">
+                    <span class="work-code">АНГ-05.07</span>
+                    <a class="work-link" href="./works/kipling-kniga-dzhunglei.html">Книга джунглей</a>
+                    <span class="work-meta">1894 · Сборник рассказов</span>
+                  </div>
+                  <p class="work-summary">Истории о мальчике Маугли, воспитанном волками, и мудрых законах джунглей — с Багирой, Балу, Шер-Ханом и Каа.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-wells">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Герберт Уэллс</h3>
+                  <p class="author-role">Отец научной фантастики · <span class="tabular">1866–1946</span></p>
+                </div>
+                <span class="author-count">2 произв.</span>
+              </header>
+              <p class="author-bio">Писатель и публицист, соединивший научное воображение с социальной критикой и определивший темы фантастики XX века.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-wells-mashina-vremeni">
+                  <div class="work-row">
+                    <span class="work-code">АНГ-05.08</span>
+                    <a class="work-link" href="./works/wells-mashina-vremeni.html">Машина времени</a>
+                    <span class="work-meta">1895 · Научно-фантастическая повесть</span>
+                  </div>
+                  <p class="work-summary">Изобретатель отправляется в 802 701 год и находит общество элоев и морлоков, воплотившее итог классового расслоения.</p>
+                </li>
+                <li class="work-item" id="work-wells-voyna-mirov">
+                  <div class="work-row">
+                    <span class="work-code">АНГ-05.09</span>
+                    <a class="work-link" href="./works/wells-voyna-mirov.html">Война миров</a>
+                    <span class="work-meta">1898 · Научно-фантастический роман</span>
+                  </div>
+                  <p class="work-summary">Вторжение марсиан в Англию глазами рассказчика становится испытанием цивилизации, самонадеянности и страха.</p>
+                </li>
+              </ul>
+            </article>
+        </div>
+      </section>
+      <section class="catalog-section" id="en-modernism">
+        <div class="section-header">
+          <p class="section-kicker">Раздел VI · 1899–1949 годы</p>
+          <h2 class="section-title">Модернизм и XX век</h2>
+          <p class="section-desc">Психологизм и поток сознания, кризис колониальных и семейных ценностей, а затем — великие антиутопии о власти и свободе человека.</p>
+        </div>
+        <div class="authors-grid">
+            <article class="author-card" id="author-conrad">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Джозеф Конрад</h3>
+                  <p class="author-role">Мастер морской и философской прозы · <span class="tabular">1857–1924</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Моряк польского происхождения, ставший классиком английской литературы и исследовавший моральные пределы человека, колониализм и одиночество.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-conrad-serdtse-tmy">
+                  <div class="work-row">
+                    <span class="work-code">АНГ-06.01</span>
+                    <a class="work-link" href="./works/conrad-serdtse-tmy.html">Сердце тьмы</a>
+                    <span class="work-meta">1899 · Повесть</span>
+                  </div>
+                  <p class="work-summary">Капитан Марлоу плывёт вверх по реке Конго на поиски загадочного агента Куртца и открывает тьму колониального предприятия и собственной души.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-lawrence">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Дэвид Герберт Лоуренс</h3>
+                  <p class="author-role">Писатель страсти и природной жизни · <span class="tabular">1885–1930</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Сын шахтёра, ставший одним из самых спорных и значительных романистов XX века, исследовавшим отношения человека, природы и индустриальной цивилизации.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-lawrence-synovya-i-lyubovniki">
+                  <div class="work-row">
+                    <span class="work-code">АНГ-06.02</span>
+                    <a class="work-link" href="./works/lawrence-synovya-i-lyubovniki.html">Сыновья и любовники</a>
+                    <span class="work-meta">1913 · Роман</span>
+                  </div>
+                  <p class="work-summary">История Пола Мореля, разрывающегося между властной любовью матери и страстью к женщинам в шахтёрском Ноттингемшире.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-forster">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Эдвард Морган Форстер</h3>
+                  <p class="author-role">Мастер психологического романа о встрече культур · <span class="tabular">1879–1970</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Писатель и эссеист, исследовавший в тонкой прозе пределы человеческого понимания, сословные барьеры и «английскость».</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-forster-poezdka-v-indiyu">
+                  <div class="work-row">
+                    <span class="work-code">АНГ-06.03</span>
+                    <a class="work-link" href="./works/forster-poezdka-v-indiyu.html">Поездка в Индию</a>
+                    <span class="work-meta">1924 · Роман</span>
+                  </div>
+                  <p class="work-summary">Обвинение индийского врача в нападении на англичанку обнажает пропасть между колонизаторами и индийцами и трудность подлинной дружбы.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-woolf">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Вирджиния Вулф</h3>
+                  <p class="author-role">Мастер «потока сознания» и лирической прозы · <span class="tabular">1882–1941</span></p>
+                </div>
+                <span class="author-count">2 произв.</span>
+              </header>
+              <p class="author-bio">Писательница и критик, участница кружка «Блумсбери», переосмыслившая роман как поток внутренних впечатлений.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-woolf-missis-dellouey">
+                  <div class="work-row">
+                    <span class="work-code">АНГ-06.04</span>
+                    <a class="work-link" href="./works/woolf-missis-dellouey.html">Миссис Дэллоуэй</a>
+                    <span class="work-meta">1925 · Роман</span>
+                  </div>
+                  <p class="work-summary">Один июньский день лондонской жизни Клариссы Дэллоуэй, готовящей приём, оказывается связан с судьбой ветерана войны Септимуса Смита.</p>
+                </li>
+                <li class="work-item" id="work-woolf-na-mayak">
+                  <div class="work-row">
+                    <span class="work-code">АНГ-06.05</span>
+                    <a class="work-link" href="./works/woolf-na-mayak.html">На маяк</a>
+                    <span class="work-meta">1927 · Роман</span>
+                  </div>
+                  <p class="work-summary">Семья Рэмзи и их гости вспоминают, мечтают и стареют на фоне несостоявшейся поездки к маяку; между двумя днями проходят десять лет и война.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-huxley">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Олдос Хаксли</h3>
+                  <p class="author-role">Автор антиутопии о счастье без свободы · <span class="tabular">1894–1963</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Писатель и эссеист, видевший в науке, технологиях и массовой культуре возможную угрозу человеческой свободе.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-huxley-o-divnyy-novyy-mir">
+                  <div class="work-row">
+                    <span class="work-code">АНГ-06.06</span>
+                    <a class="work-link" href="./works/huxley-o-divnyy-novyy-mir.html">О дивный новый мир</a>
+                    <span class="work-meta">1932 · Роман-антиутопия</span>
+                  </div>
+                  <p class="work-summary">Мир будущего с генной селекцией, наркотиком сомой и культом потребления: Дикарь из резервации сталкивается с обществом «счастливых» людей.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-orwell">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Джордж Оруэлл (Эрик Блэр)</h3>
+                  <p class="author-role">Писатель-публицист и летописец тоталитаризма · <span class="tabular">1903–1950</span></p>
+                </div>
+                <span class="author-count">2 произв.</span>
+              </header>
+              <p class="author-bio">Автор, писавший под именем Джорджа Оруэлла, исследовавший язык, насилие власти и свободу личности.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-orwell-skotnyy-dvor">
+                  <div class="work-row">
+                    <span class="work-code">АНГ-06.07</span>
+                    <a class="work-link" href="./works/orwell-skotnyy-dvor.html">Скотный двор</a>
+                    <span class="work-meta">1945 · Повесть-притча</span>
+                  </div>
+                  <p class="work-summary">Восставшие против фермера животные строят «справедливое» общество, но свиньи постепенно присваивают всю власть.</p>
+                </li>
+                <li class="work-item" id="work-orwell-1984">
+                  <div class="work-row">
+                    <span class="work-code">АНГ-06.08</span>
+                    <a class="work-link" href="./works/orwell-1984.html">1984</a>
+                    <span class="work-meta">1949 · Роман-антиутопия</span>
+                  </div>
+                  <p class="work-summary">Уинстон Смит, служащий Министерства правды в Океании, пытается сохранить мысль и любовь в мире тотального контроля Старшего Брата.</p>
+                </li>
+              </ul>
+            </article>
+        </div>
+      </section>
+  </main>
+
+  <footer class="container site-footer">
+    <span>Untold Archive — Собрание английской литературы</span>
+    <span>© <a href="https://untoldarchive.com/ru/" class="work-link">UntoldArchive.com</a></span>
+  </footer>
+</body>
+</html>
